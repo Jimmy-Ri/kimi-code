@@ -627,11 +627,11 @@ export function hyperlink(text: string, url: string): string {
 	return `\x1b]8;;${url}\x1b\\${text}\x1b]8;;\x1b\\`;
 }
 
-/** Shorten home-prefixed absolute paths to ~/... for compact display. */
+/** Shorten home-prefixed absolute paths to ~/... for compact display (always with POSIX separators). */
 function shortenImagePath(filename: string): string {
 	const home = homedir();
 	if (home && (filename === home || filename.startsWith(`${home}/`) || filename.startsWith(`${home}\\`))) {
-		return `~${filename.slice(home.length)}`;
+		return `~${filename.slice(home.length).replace(/\\/g, "/")}`;
 	}
 	return filename;
 }
